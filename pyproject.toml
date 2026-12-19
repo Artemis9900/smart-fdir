@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-fdir"
+version = "1.0.0"
+description = "File search with Chinese filename fuzzy matching and SHA-256 duplicate detection"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "smart-fdir contributors" }]
+keywords = ["file-search", "fuzzy", "chinese", "duplicates", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = ["click>=8.1,<9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+smart-fdir = "smart_fdir.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["smart_fdir*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
